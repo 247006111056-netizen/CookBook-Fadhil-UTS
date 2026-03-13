@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tambah Resep - CookBook</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-brand">
+          <h1>🍳 CookBook</h1>
+        </div>
+        <div class="nav-menu">
+          <a href="dashboard.html">Dashboard</a>
+          <button onclick="handleLogout()" class="btn-logout">Keluar</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Form Tambah/Edit Resep -->
+    <main class="container">
+      <div class="form-container">
+        <h2 id="formTitle">Tambah Resep Baru</h2>
+
+        <form id="recipeForm">
+          <input type="hidden" id="recipe-id" />
+          <input type="hidden" id="form-mode" value="add" />
+
+          <div class="form-group">
+            <label for="title">Judul Resep *</label>
+            <input
+              type="text"
+              id="title"
+              name="title"
+              required
+              placeholder="Contoh: Nasi Goreng Spesial"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="description">Deskripsi</label>
+            <textarea
+              id="description"
+              name="description"
+              rows="3"
+              placeholder="Ceritakan sedikit tentang resep ini..."
+            ></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group half">
+              <label for="category">Kategori</label>
+              <select id="category" name="category">
+                <option value="Makanan Pembuka">Makanan Pembuka</option>
+                <option value="Makanan Utama" selected>Makanan Utama</option>
+                <option value="Dessert">Dessert</option>
+                <option value="Minuman">Minuman</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+
+            <div class="form-group half">
+              <label for="cookTime">Waktu Masak (menit)</label>
+              <input
+                type="number"
+                id="cookTime"
+                name="cookTime"
+                min="0"
+                value="30"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Bahan-Bahan *</label>
+            <div id="ingredients-container">
+              <div class="dynamic-input">
+                <input
+                  type="text"
+                  class="ingredient-input"
+                  placeholder="Contoh: 2 siung bawang putih"
+                  required
+                />
+                <button
+                  type="button"
+                  class="btn-remove"
+                  onclick="removeIngredient(this)"
+                >
+                  ✖
+                </button>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn-add-field"
+              onclick="addIngredient()"
+            >
+              + Tambah Bahan
+            </button>
+          </div>
+
+          <div class="form-group">
+            <label>Langkah Memasak *</label>
+            <div id="steps-container">
+              <div class="dynamic-input">
+                <textarea
+                  class="step-input"
+                  placeholder="Langkah 1..."
+                  required
+                ></textarea>
+                <button
+                  type="button"
+                  class="btn-remove"
+                  onclick="removeStep(this)"
+                >
+                  ✖
+                </button>
+              </div>
+            </div>
+            <button type="button" class="btn-add-field" onclick="addStep()">
+              + Tambah Langkah
+            </button>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-save">Simpan Resep</button>
+            <a href="dashboard.html" class="btn-cancel">Batal</a>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
